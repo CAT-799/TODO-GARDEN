@@ -1,0 +1,133 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8eee4">
+  <title>ToDo Garden</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">MY DAILY & STUDY PLANNER</p>
+        <h1>ToDo Garden</h1>
+        <p class="header-subtitle">
+          毎日のことも、勉強のことも。少しずつ整理しよう。
+        </p>
+      </div>
+      <div class="today-chip" id="today-label"></div>
+    </header>
+
+    <section class="mascot-panel" aria-label="マスコット">
+      <p class="mascot-message" id="snake-message">
+        今日も自分のペースでいこう！
+      </p>
+      <img
+        id="snake-mascot"
+        class="snake-mascot"
+        src="image/todo.png"
+        alt="緑色のヘビのマスコット"
+      >
+      <p class="snake-count">
+        完了したタスク：
+        <strong id="completed-count">0</strong> 個
+      </p>
+    </section>
+
+    <section class="panel add-panel">
+      <div class="section-title-row">
+        <h2>タスクを追加</h2>
+        <span class="section-note">日常・勉強どちらでもOK</span>
+      </div>
+
+      <form id="todo-form" class="todo-form">
+        <label class="field-label" for="todo-input">やること</label>
+        <input
+          id="todo-input"
+          type="text"
+          maxlength="100"
+          placeholder="例：英単語を20個覚える"
+          required
+        >
+
+        <div class="form-details">
+          <div class="form-field">
+            <label class="field-label" for="todo-date">期日</label>
+            <input id="todo-date" type="date">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="todo-priority">重要度</label>
+            <select id="todo-priority">
+              <option value="normal">ふつう</option>
+              <option value="high">高い</option>
+              <option value="low">低い</option>
+            </select>
+          </div>
+
+          <button class="add-button" type="submit">
+            ＋ 追加する
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel calendar-panel">
+      <div class="section-title-row calendar-title-row">
+        <div>
+          <h2>カレンダー</h2>
+          <p class="section-note">
+            日付を選ぶと、その日のタスクを確認できます。
+          </p>
+        </div>
+
+        <div class="month-controls">
+          <button id="prev-month" class="month-button"
+            type="button" aria-label="前の月">‹</button>
+          <strong id="calendar-month"></strong>
+          <button id="next-month" class="month-button"
+            type="button" aria-label="次の月">›</button>
+        </div>
+      </div>
+
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>日</span><span>月</span><span>火</span>
+        <span>水</span><span>木</span><span>金</span><span>土</span>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+
+      <div class="calendar-legend">
+        <span><i class="legend-dot urgent"></i>期日が近い</span>
+        <span><i class="legend-dot later"></i>期日あり</span>
+        <button id="clear-date-filter" class="text-button"
+          type="button">すべて表示</button>
+      </div>
+    </section>
+
+    <section class="panel tasks-panel">
+      <div class="section-title-row">
+        <div>
+          <h2>タスク一覧</h2>
+          <p id="list-description" class="section-note">
+            期日や重要度を見ながら進めよう。
+          </p>
+        </div>
+        <span class="task-total" id="task-total">0件</span>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        タスクはまだありません。最初のひとつを追加してみよう。
+      </p>
+    </section>
+
+    <footer>タスクはこのブラウザに保存されます。</footer>
+  </main>
+</body>
+</html>
